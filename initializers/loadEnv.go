@@ -7,8 +7,8 @@ import (
 )
 
 func LoadEnv() {
-	err := godotenv.Load()
+	err := godotenv.Load("initializers/.env")
 	if err != nil {
-		log.Fatal("Error load env")
+		log.Fatal("Error load env", err)
 	}
 }

@@ -1,22 +1,23 @@
 package main
 
 import (
+	"jwtgolang/controller"
 	"jwtgolang/initializers"
+	"jwtgolang/middleware"
 
 	"github.com/gin-gonic/gin"
 )
 
 func init() {
 	initializers.LoadEnv()
+	initializers.ConnectDB()
+	initializers.SyncDB()
 }
 
 func main() {
 	r := gin.Default()
-	r.GET("/ping", func(c *gin.Context) {
-		c.JSON(200, gin.H{
-			"message": "hello world",
-		})
-	})
-
+	r.POST("/signup", controller.SignUP)
+	r.POST("/login", controller.Login)
+	r.GET("/validate", middleware.RequireAuth, controller.Validate)
 	r.Run()
 }
